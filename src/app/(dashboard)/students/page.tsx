@@ -81,7 +81,9 @@ export default async function StudentsPage({ searchParams }: {
               return (
                 <TableRow key={s.id}>
                   <TableCell>{s.admission_no}</TableCell>
-                  <TableCell className="font-medium">{s.full_name}</TableCell>
+                  <TableCell className="font-medium">
+  <Link href={`/students/${s.id}`} className="hover:underline">{s.full_name}</Link>
+</TableCell>
                   <TableCell>{e ? `${e.sections.classes.name} ${e.sections.name}` : "Not enrolled"}</TableCell>
                   <TableCell>{e?.roll_no ?? "-"}</TableCell>
                   <TableCell><Badge variant="secondary" className="capitalize">{s.status}</Badge></TableCell>

@@ -37,3 +37,48 @@ export async function admitStudent(_: FormState, form: FormData): Promise<FormSt
   revalidatePath("/students");
   redirect("/students");
 }
+
+const detailsSchema = studentSchema.omit({ section_id: true, roll_no: true }).extend({
+  id: z.uuid(),
+  status: z.enum(["active", "left", "graduated"]),
+});
+const enrollSchema = studentSchema.pick({ section_id: true, roll_no: true }).extend({
+  student_id: z.uuid(),
+});
+
+export async function updateStudent(_: FormState, form: FormData): Promise<FormState> {
+  await requireRole("admin");
+  const input = detailsSchema.safeParse(Object.fromEntries(form));
+  if (!input.success) return { message: "Check the fields and try again." };
+
+  const { id, ...changes } = input.data;
+  const supabase = await createClient();
+  const { error } = await supabase.from("students").update(changes).eq("id", id);
+  if (error?.code === "23505") return { message: "That admission number is already taken." };
+  if (error) return { message: "Could not save. Try again." };
+
+  revalidatePath("/students", "layout");
+  return { message: "Saved." };
+}
+
+export async function saveEnrollment(_: FormState, form: FormData): Promise<FormState> {
+  await requireRole("admin");
+  const input = enrollSchema.safeParse(Object.fromEntries(form));
+  if (!input.success) return { message: "Choose a section and roll number." };
+
+  const supabase = await createClient();
+  const { data: year } = await supabase
+    .from("academic_years").select("id").eq("is_current", true).single();
+  if (!year) return { message: "Set a current academic year first." };
+
+  // updates this year's enrollment, or creates it
+  const { error } = await supabase.from("enrollments").upsert(
+    { ...input.data, academic_year_id: year.id },
+    { onConflict: "student_id,academic_year_id" },
+  );
+  if (error?.code === "23505") return { message: "That roll number is already taken." };
+  if (error) return { message: "Could not save. Try again." };
+
+  revalidatePath("/students", "layout");
+  return { message: "Saved." };
+}
