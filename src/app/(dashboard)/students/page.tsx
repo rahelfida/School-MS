@@ -22,7 +22,7 @@ const PAGE_SIZE = 20;
 export default async function StudentsPage({ searchParams }: {
   searchParams: Promise<{ q?: string; page?: string }>;
 }) {
-  const me = await requireRole("admin", "accountant");
+  const me = await requireRole("admin", "accountant", "teacher");
   const params = await searchParams;
   // remove characters that have a special meaning in the filter
   const q = (params.q ?? "").replace(/[,()%\\"]/g, "").trim();
@@ -32,7 +32,7 @@ export default async function StudentsPage({ searchParams }: {
   let query = supabase
     .from("students")
     .select(
-      "id, admission_no, full_name, status, enrollments(roll_no, sections(name, classes(name)), academic_years!inner(is_current))",
+      `id, admission_no, full_name, status, enrollments${me.role === "teacher" ? "!inner" : ""}(roll_no, sections(name, classes(name)), academic_years!inner(is_current))`,
       { count: "exact" },
     )
     .eq("enrollments.academic_years.is_current", true)

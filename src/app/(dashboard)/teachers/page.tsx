@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { addTeacher, updateTeacher } from "@/features/teachers/actions";
 import { requireRole } from "@/lib/auth/require-role";
 import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
 
 type Teacher = {
   id: string; employee_no: string; phone: string; joined_on: string;
@@ -33,6 +34,7 @@ export default async function TeachersPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Teachers</h1>
+      <Link href="/teachers/assignments" className="text-sm underline">Manage assignments</Link>
 
       <ActionForm action={addTeacher} className="grid gap-3 rounded-lg border bg-card p-4 md:grid-cols-5">
         <select name="profile_id" required defaultValue="" aria-label="User account"

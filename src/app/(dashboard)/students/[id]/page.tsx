@@ -10,7 +10,7 @@ const field = "space-y-1 text-sm font-medium";
 const select = "block h-8 w-full rounded-md border bg-card px-2 text-sm font-normal";
 
 export default async function StudentPage({ params }: { params: Promise<{ id: string }> }) {
-  const me = await requireRole("admin", "accountant");
+  const me = await requireRole("admin", "accountant", "teacher");
   const { id } = await params;
   const supabase = await createClient();
 

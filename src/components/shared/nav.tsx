@@ -6,7 +6,7 @@ import type { Role } from "@/lib/auth/require-role";
 // Set ready: true as each module is built.
 const items: { label: string; href: string; roles: Role[]; ready?: boolean }[] = [
   { label: "Dashboard", href: "/dashboard", roles: ["admin", "teacher", "accountant"], ready: true },
-  { label: "Students", href: "/students", roles: ["admin", "accountant"], ready: true },
+  { label: "Students", href: "/students", roles: ["admin", "accountant", "teacher"], ready: true },
   { label: "Teachers", href: "/teachers", roles: ["admin"], ready: true },
   { label: "Classes", href: "/classes", roles: ["admin"], ready: true },
   { label: "Academic years", href: "/academic-years", roles: ["admin"], ready: true },
