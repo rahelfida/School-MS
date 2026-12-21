@@ -14,7 +14,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
       <div className="min-w-0">
         <header className="flex items-center justify-end gap-4 border-b bg-card px-6 py-3">
           <span className="text-sm">{profile.full_name} <span className="capitalize text-muted-foreground">({profile.role})</span></span>
-          <form action={signOut}><Button variant="outline" size="sm">Sign out</Button></form>
+          <form action={signOut}>
+  <Button type="submit" variant="outline" size="sm">Sign out</Button>
+</form>
         </header>
         <main className="p-6">{children}</main>
       </div>

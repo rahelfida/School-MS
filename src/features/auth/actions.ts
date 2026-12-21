@@ -10,7 +10,7 @@ export async function signIn(_: { error: string }, form: FormData) {
   if (!input.success) return { error: "Enter a valid email and password." };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(input.data);
-  if (error) return { error: "Could not sign in. Check your email and password." };
+  if (error) return { error: error.message };
   redirect("/dashboard");
 }
 

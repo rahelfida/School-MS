@@ -35,7 +35,9 @@ export default function LoginPage() {
             <Input id="password" name="password" type="password" autoComplete="current-password" required />
           </div>
           {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
-          <Button className="w-full" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</Button>
+          <Button type="submit" className="w-full" disabled={pending}>
+  {pending ? "Signing in…" : "Sign in"}
+</Button>
         </form>
       </section>
     </main>
