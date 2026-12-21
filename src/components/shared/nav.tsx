@@ -18,6 +18,7 @@ const items = [
   { label: "Attendance", href: "/attendance", icon: CalendarCheck, roles: ["admin", "teacher"] },
   { label: "Fees", href: "/fees", icon: Wallet, roles: ["admin", "accountant"] },
   { label: "Timetable", href: "/timetable", icon: CalendarClock, roles: ["admin"] },
+  { label: "My timetable", href: "/my-timetable", icon: CalendarClock, roles: ["teacher"] },
   { label: "Exams", href: "/exams", icon: FileText, roles: ["admin"] },
   { label: "Marks", href: "/exams/marks", icon: PenLine, roles: ["admin", "teacher"] },
   { label: "Results", href: "/results", icon: BarChart3, roles: ["admin", "teacher"] },

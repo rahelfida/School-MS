@@ -2,6 +2,7 @@ import { BarChart3, CalendarCheck, FileText, GraduationCap, PenLine, Users, Wall
 import { Action, AreaChart, Panel, Stat } from "@/features/dashboard/widgets";
 import { requireRole } from "@/lib/auth/require-role";
 import { createClient } from "@/lib/supabase/server";
+import { TodaySchedule } from "@/features/timetable/today-schedule";
 
 type Stats = {
   students: number; teachers: number; marked: number; attended: number;
@@ -67,6 +68,8 @@ export default async function DashboardPage() {
           <Stat icon={BarChart3} tone="green" label="Collected" value={money(s.month)} hint="This month" href="/fees/invoices" />
         )}
       </div>
+
+      {me.role !== "accountant" && <TodaySchedule teacher={teacher} />}
 
       <div className="grid gap-4 xl:grid-cols-2">
         {teacher ? (
