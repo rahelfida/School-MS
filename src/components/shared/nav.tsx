@@ -12,7 +12,7 @@ const items: { label: string; href: string; roles: Role[]; ready?: boolean }[] =
   { label: "Academic years", href: "/academic-years", roles: ["admin"], ready: true },
   { label: "Subjects", href: "/subjects", roles: ["admin"], ready: true },
   { label: "Attendance", href: "/attendance", roles: ["admin", "teacher"], ready: true },
-  { label: "Fees", href: "/fees", roles: ["admin", "accountant"] },
+  { label: "Fees", href: "/fees", roles: ["admin", "accountant"], ready: true },
   { label: "Exams", href: "/exams", roles: ["admin", "teacher"] },
   { label: "Users", href: "/users", roles: ["admin"], ready: true},
 ];
