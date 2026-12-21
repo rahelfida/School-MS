@@ -1,34 +1,51 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  BarChart3, BookOpen, CalendarCheck, CalendarRange, FileText, GraduationCap,
+  House, PenLine, School, UserCog, Users, Wallet,
+} from "lucide-react";
 import type { Role } from "@/lib/auth/require-role";
 
-// Set ready: true as each module is built.
-const items: { label: string; href: string; roles: Role[]; ready?: boolean }[] = [
-  { label: "Dashboard", href: "/dashboard", roles: ["admin", "teacher", "accountant"], ready: true },
-  { label: "Students", href: "/students", roles: ["admin", "accountant", "teacher"], ready: true },
-  { label: "Teachers", href: "/teachers", roles: ["admin"], ready: true },
-  { label: "Classes", href: "/classes", roles: ["admin"], ready: true },
-  { label: "Academic years", href: "/academic-years", roles: ["admin"], ready: true },
-  { label: "Subjects", href: "/subjects", roles: ["admin"], ready: true },
-  { label: "Attendance", href: "/attendance", roles: ["admin", "teacher"], ready: true },
-  { label: "Fees", href: "/fees", roles: ["admin", "accountant"], ready: true },
-  { label: "Exams", href: "/exams", roles: ["admin", "teacher"] },
-  { label: "Users", href: "/users", roles: ["admin"], ready: true},
+const all: Role[] = ["admin", "teacher", "accountant"];
+const items = [
+  { label: "Dashboard", href: "/dashboard", icon: House, roles: all },
+  { label: "Students", href: "/students", icon: GraduationCap, roles: all },
+  { label: "Teachers", href: "/teachers", icon: Users, roles: ["admin"] },
+  { label: "Classes", href: "/classes", icon: School, roles: ["admin"] },
+  { label: "Academic years", href: "/academic-years", icon: CalendarRange, roles: ["admin"] },
+  { label: "Subjects", href: "/subjects", icon: BookOpen, roles: ["admin"] },
+  { label: "Attendance", href: "/attendance", icon: CalendarCheck, roles: ["admin", "teacher"] },
+  { label: "Fees", href: "/fees", icon: Wallet, roles: ["admin", "accountant"] },
+  { label: "Exams", href: "/exams", icon: FileText, roles: ["admin"] },
+  { label: "Marks", href: "/exams/marks", icon: PenLine, roles: ["admin", "teacher"] },
+  { label: "Results", href: "/results", icon: BarChart3, roles: ["admin", "teacher"] },
+  { label: "Users", href: "/users", icon: UserCog, roles: ["admin"] },
 ];
 
 export function Nav({ role }: { role: Role }) {
   const path = usePathname();
-  return (
-    <nav className="flex gap-1 overflow-x-auto md:flex-col">
-      {items.filter((i) => i.roles.includes(role)).map((i) => i.ready ? (
-        <Link key={i.href} href={i.href} aria-current={path.startsWith(i.href) ? "page" : undefined}
-          className="rounded-md px-3 py-2 text-sm hover:bg-muted aria-[current]:bg-primary aria-[current]:text-primary-foreground">
-          {i.label}
+  // the longest match wins, so Marks does not also highlight Exams
+  const active = items
+    .filter((i) => path === i.href || path.startsWith(`${i.href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+ return (
+  <nav className="flex gap-1 overflow-x-auto md:flex-col">
+    {items.filter((i) => i.roles.includes(role)).map(({ label, href, icon: Icon }) => {
+      const isActive = active === href;
+      return (
+        <Link key={href} href={href} aria-current={isActive ? "page" : undefined}
+          className={`flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm ${
+            isActive
+              ? "bg-[#e0206e] font-semibold text-white shadow-md"
+              : "text-slate-300 hover:bg-white/10 hover:text-white"
+          }`}>
+          <Icon className="size-4" />
+          {label}
         </Link>
-      ) : (
-        <span key={i.href} className="whitespace-nowrap px-3 py-2 text-sm text-muted-foreground/60">{i.label} (soon)</span>
-      ))}
-    </nav>
-  );
+      );
+    })}
+  </nav>
+);
 }

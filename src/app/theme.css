@@ -1,8 +1,10 @@
 html:root {
-  --background: #f6f8f8; --foreground: #16262b;
-  --card: #ffffff; --card-foreground: #16262b;
-  --primary: #0f5c63; --primary-foreground: #ffffff;
-  --muted: #edf2f2; --muted-foreground: #5a6d72;
-  --border: #dde5e6; --input: #cbd6d8; --ring: #0f5c63;
-  --radius: 0.5rem;
+  --background: #f4f6fb; --foreground: #16213e;
+  --card: #ffffff; --card-foreground: #16213e;
+  --primary: #d81b64; --primary-foreground: #ffffff;
+  --secondary: #eef1f8; --secondary-foreground: #16213e;
+  --muted: #eef1f8; --muted-foreground: #5b6480;
+  --accent: #fde8f0; --accent-foreground: #9d0f47;
+  --border: #e4e8f2; --input: #d5dbea; --ring: #d81b64;
+  --radius: 0.75rem;
 }
