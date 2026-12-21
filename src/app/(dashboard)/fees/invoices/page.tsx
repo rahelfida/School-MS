@@ -71,7 +71,9 @@ export default async function InvoicesPage({ searchParams }: {
               const status = i.is_void ? "Void" : balance <= 0 ? "Paid" : Number(i.paid) > 0 ? "Partial" : "Unpaid";
               return (
                 <TableRow key={i.id}>
-                  <TableCell>{i.invoice_no}</TableCell>
+                  <TableCell>
+  <Link href={`/fees/invoices/${i.id}`} className="font-medium underline">{i.invoice_no}</Link>
+</TableCell>
                   <TableCell className="font-medium">{i.enrollments.students.full_name}</TableCell>
                   <TableCell>{i.enrollments.sections.classes.name} {i.enrollments.sections.name}</TableCell>
                   <TableCell>{Number(i.total).toFixed(2)}</TableCell>
