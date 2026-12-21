@@ -1,0 +1,8 @@
+html:root {
+  --background: #f6f8f8; --foreground: #16262b;
+  --card: #ffffff; --card-foreground: #16262b;
+  --primary: #0f5c63; --primary-foreground: #ffffff;
+  --muted: #edf2f2; --muted-foreground: #5a6d72;
+  --border: #dde5e6; --input: #cbd6d8; --ring: #0f5c63;
+  --radius: 0.5rem;
+}
