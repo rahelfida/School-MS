@@ -13,7 +13,7 @@ const items: { label: string; href: string; roles: Role[]; ready?: boolean }[] =
   { label: "Attendance", href: "/attendance", roles: ["admin", "teacher"] },
   { label: "Fees", href: "/fees", roles: ["admin", "accountant"] },
   { label: "Exams", href: "/exams", roles: ["admin", "teacher"] },
-  { label: "Users", href: "/users", roles: ["admin"] },
+  { label: "Users", href: "/users", roles: ["admin"], ready: true},
 ];
 
 export function Nav({ role }: { role: Role }) {
