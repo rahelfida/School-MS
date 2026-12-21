@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3, BookOpen, CalendarCheck, CalendarRange, FileText, GraduationCap,
-  House, PenLine, School, UserCog, Users, Wallet,
+  House, PenLine, School, UserCog, Users, Wallet, CalendarClock
 } from "lucide-react";
 import type { Role } from "@/lib/auth/require-role";
 
@@ -17,10 +17,12 @@ const items = [
   { label: "Subjects", href: "/subjects", icon: BookOpen, roles: ["admin"] },
   { label: "Attendance", href: "/attendance", icon: CalendarCheck, roles: ["admin", "teacher"] },
   { label: "Fees", href: "/fees", icon: Wallet, roles: ["admin", "accountant"] },
+  { label: "Timetable", href: "/timetable", icon: CalendarClock, roles: ["admin"] },
   { label: "Exams", href: "/exams", icon: FileText, roles: ["admin"] },
   { label: "Marks", href: "/exams/marks", icon: PenLine, roles: ["admin", "teacher"] },
   { label: "Results", href: "/results", icon: BarChart3, roles: ["admin", "teacher"] },
   { label: "Users", href: "/users", icon: UserCog, roles: ["admin"] },
+  
 ];
 
 export function Nav({ role }: { role: Role }) {
