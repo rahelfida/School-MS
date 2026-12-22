@@ -6,6 +6,7 @@ import { removeAvatar, updateMyProfile, uploadAvatar } from "@/features/teachers
 import { SaveForm } from "@/features/students/save-form";
 import { requireRole } from "@/lib/auth/require-role";
 import { createClient } from "@/lib/supabase/server";
+import { ProfileLists } from "@/features/teachers/profile-lists";
 
 type Teacher = {
   id: string; employee_no: string; joined_on: string;
@@ -23,6 +24,14 @@ export default async function MyProfilePage() {
     .select("id, employee_no, joined_on, phone, address, about, avatar_path").maybeSingle();
   const t = data as Teacher | null;
   if (!t) return <p>Your teacher profile is not set up yet. Ask the admin.</p>;
+
+  const [education, experience] = await Promise.all([
+  supabase.from("teacher_education")
+    .select("id, degree, institution, year_completed").order("year_completed", { ascending: false }),
+  supabase.from("teacher_experience")
+    .select("id, organization, position, start_year, end_year").order("start_year", { ascending: false }),
+]);
+if (education.error || experience.error) return <p role="alert">Could not load your profile.</p>;
 
   const { data: signed } = t.avatar_path
     ? await supabase.storage.from("avatars").createSignedUrl(t.avatar_path, 3600)
@@ -77,6 +86,7 @@ export default async function MyProfilePage() {
           </label>
         </SaveForm>
       </Panel>
+      <ProfileLists education={education.data} experience={experience.data} />
     </div>
   );
 }
