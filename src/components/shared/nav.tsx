@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3, BookOpen, CalendarCheck, CalendarRange, FileText, GraduationCap,
-  House, PenLine, School, UserCog, Users, Wallet, CalendarClock
+  House, PenLine, School, UserCog, Users, Wallet, CalendarClock, UserRound
 } from "lucide-react";
 import type { Role } from "@/lib/auth/require-role";
 
@@ -23,6 +23,7 @@ const items = [
   { label: "Marks", href: "/exams/marks", icon: PenLine, roles: ["admin", "teacher"] },
   { label: "Results", href: "/results", icon: BarChart3, roles: ["admin", "teacher"] },
   { label: "Users", href: "/users", icon: UserCog, roles: ["admin"] },
+  { label: "My profile", href: "/my-profile", icon: UserRound, roles: ["teacher"] },
   
 ];
 

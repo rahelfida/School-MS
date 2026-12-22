@@ -3,9 +3,11 @@ import { Nav } from "@/components/shared/nav";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/features/auth/actions";
 import { requireRole } from "@/lib/auth/require-role";
+import { getMyAvatarUrl } from "@/features/teachers/avatar";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const me = await requireRole();
+  const avatarUrl = me.role === "teacher" ? await getMyAvatarUrl() : null;
   const initials = me.full_name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
   return (
@@ -25,9 +27,14 @@ export default async function Layout({ children }: { children: React.ReactNode }
               className="h-9 w-full rounded-lg bg-muted pl-9 pr-3 text-sm" />
           </form>
           <div className="ml-auto flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-accent font-semibold text-accent-foreground">
-              {initials}
-            </span>
+            {avatarUrl ? (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={avatarUrl} alt="" className="size-10 rounded-full object-cover" />
+) : (
+  <span className="flex size-10 items-center justify-center rounded-full bg-accent font-semibold text-accent-foreground">
+    {initials}
+  </span>
+)}
             <div className="text-sm leading-tight">
               <p className="font-semibold">{me.full_name}</p>
               <p className="capitalize text-muted-foreground">{me.role}</p>
