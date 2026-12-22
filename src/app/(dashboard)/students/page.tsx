@@ -55,7 +55,10 @@ export default async function StudentsPage({ searchParams }: {
       </div>
 
       {me.role === "admin" && (
-  <Link href="/students/new" className={buttonVariants()}>Add student</Link>
+  <div className="flex gap-2">
+    <Link href="/students/new" className={buttonVariants()}>Add student</Link>
+    <Link href="/students/import" className={buttonVariants({ variant: "outline" })}>Import from Excel</Link>
+  </div>
 )}
 
       <form className="flex max-w-md gap-2">
